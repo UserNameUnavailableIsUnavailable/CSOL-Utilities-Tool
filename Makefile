@@ -12,8 +12,6 @@ TARGET_EXE := $(CURRENT_BUILD_DIR)/Tool.exe
 TARGET_ICON := $(CURRENT_SOURCE_DIR)/Tool.ico
 TARGET_DLL := $(CURRENT_BUILD_DIR)/Tool.dll
 
-# 代理
-include $(SOURCE_DIR)/make/proxy.mk
 # 使用 PowerShell 作为 Makefile 的 shell
 include $(SOURCE_DIR)/make/pwsh.mk
 # CMake 设定
