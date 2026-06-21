@@ -24,10 +24,14 @@ include $(SOURCE_DIR)/make/cmake.mk
 # AHK2EXE 是 GUI 程序，使用 Start-Process 调用以等待其完成，否则执行将是异步的，进而导致后续命令找不到生成的文件
 AHK2EXE := Start-Process -WorkingDirectory "$(CURRENT_SOURCE_DIR)" -FilePath "C:/Program Files/AutoHotkey/Compiler/Ahk2Exe.exe" -Wait -ArgumentList
 
-.PHONY: all build install clean dll exe
+.PHONY: all build install clean configure dll exe
 
 all: build install
 build: dll exe | $(CURRENT_BUILD_DIR)
+
+configure: | $(CURRENT_BUILD_DIR)
+	cmake $(CMAKE_CONFIGURE_ARGS)
+
 install:
 	if (Test-Path "$(CURRENT_DIST_DIR)") { Remove-Item -Recurse -Force "$(CURRENT_DIST_DIR)" }
 	New-Item -Type Directory -Path $(CURRENT_DIST_DIR) -Force | Out-Null
@@ -37,7 +41,6 @@ clean:
 	Remove-Item -Recurse -Force "$(CURRENT_BUILD_DIR)" -ErrorAction SilentlyContinue
 exe: | $(TARGET_EXE)
 dll: | $(CURRENT_BUILD_DIR)
-	cmake $(CMAKE_CONFIGURE_ARGS)
 	cmake $(CMAKE_BUILD_ARGS) --target Tool
 $(TARGET_EXE): $(AHK_SOURCE_FILE) | $(CURRENT_BUILD_DIR)
 	Write-Host "$(TARGET_ICON)"
